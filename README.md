@@ -1,32 +1,30 @@
-# D3R3j
+<h1 align="center">D3R3j</h1>
 
-I build mobile apps and desktop tools. I'm interested in offline-first software, cross-platform interfaces, and local networking. Lately I've been working with Rust, Tauri, and React/TypeScript.
+<p align="center">
+  I build Android apps and Go APIs.<br />
+  I also make desktop tools and games in C#.
+</p>
 
-## Featured projects
+<p align="center">
+  <img height="38" src="https://skillicons.dev/icons?i=kotlin,go,dart,js,cs,rust,ts&amp;theme=dark" alt="Kotlin, Go, Dart, JavaScript, C#, Rust, and TypeScript" />
+</p>
 
-### [Домашний баланс / Calorie Macro Tracker](https://github.com/D3R3j/calorie-macro-tracker)
+<p align="center">
+  <img height="38" src="https://skillicons.dev/icons?i=flutter,unity,git&amp;theme=dark" alt="Flutter, Unity, and Git" />
+</p>
 
-An offline Android app for home cooking. Calculate calories and macros per portion, save recipes, plan meals, and back up your diary to a JSON file.
+<p align="center">
+  <img width="192" height="192" src="https://media1.tenor.com/m/tod9txiUZNsAAAAC/homelander-the-boys.gif" alt="Homelander from The Boys" />
+</p>
 
-**Stack:** Android WebView, JavaScript · [Download APK](https://github.com/D3R3j/calorie-macro-tracker/releases/latest/download/calorie-macro-tracker.apk) · [Latest release](https://github.com/D3R3j/calorie-macro-tracker/releases/latest)
-
-### [Weather App](https://github.com/D3R3j/weather-app)
-
-A weather app with city search, saved locations, and a five-day forecast. The Flutter client talks to a Go API backed by OpenWeather.
-
-**Stack:** Flutter, Dart, Go, Gin
-
-### [Chiselki](https://github.com/D3R3j/MobileApp_Chiselki)
-
-An Android number puzzle: clear the board by matching equal numbers or pairs that add up to ten.
-
-**Stack:** Kotlin, Jetpack Compose
-
-## Also on GitHub
-
-- [SuperMegaIgra](https://github.com/D3R3j/SuperMegaIgra) — a Unity game project in C#.
-
-[All public repositories](https://github.com/D3R3j?tab=repositories) · [Contribution activity](https://github.com/D3R3j#contribution-activity)
+<p align="center">
+  <a href="https://github.com/D3R3j?tab=overview#contribution-activity">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=D3R3j&amp;theme=bear&amp;show_icons=true&amp;hide_border=true&amp;hide_rank=true" />
+      <img width="420" src="https://github-readme-stats-fast.vercel.app/api?username=D3R3j&amp;show_icons=true&amp;hide_border=true&amp;hide_rank=true" alt="D3R3j’s GitHub stats" />
+    </picture>
+  </a>
+</p>
 
 <p align="center">
   <picture>
@@ -35,6 +33,24 @@ An Android number puzzle: clear the board by matching equal numbers or pairs tha
   </picture>
 </p>
 
-<p align="center">
-  <img width="192" height="192" src="https://media1.tenor.com/m/tod9txiUZNsAAAAC/homelander-the-boys.gif" alt="Homelander from The Boys" />
-</p>
+## Projects
+
+### [Calorie Macro Tracker](https://github.com/D3R3j/calorie-macro-tracker)
+
+An offline Android food diary for home cooking. Calculate calories and macros for a portion, save recipes, and log meals. Built with Android WebView and JavaScript.
+
+[Download APK](https://github.com/D3R3j/calorie-macro-tracker/releases/latest/download/calorie-macro-tracker.apk) · [Release notes](https://github.com/D3R3j/calorie-macro-tracker/releases/latest)
+
+### [Weather App](https://github.com/D3R3j/weather-app)
+
+A Flutter app with current weather, five-day forecasts, and saved cities. Its Go backend fetches data from OpenWeather.
+
+### [Chiselki](https://github.com/D3R3j/MobileApp_Chiselki)
+
+An Android puzzle about matching numbers or finding pairs that add up to ten. Built with Kotlin and Jetpack Compose.
+
+### [SuperMegaIgra](https://github.com/D3R3j/SuperMegaIgra)
+
+A Unity game project with C# scripts, game assets, and project settings.
+
+[All repositories](https://github.com/D3R3j?tab=repositories)
