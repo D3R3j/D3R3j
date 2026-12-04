@@ -20,8 +20,8 @@
 <p align="center">
   <a href="https://github.com/D3R3j?tab=overview#contribution-activity">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D3R3j/D3R3j/output/stats-dark.svg?v=3" />
-      <img width="420" src="https://raw.githubusercontent.com/D3R3j/D3R3j/output/stats.svg?v=3" alt="D3R3j’s GitHub stats" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D3R3j/D3R3j/refs/heads/output/stats-dark.svg" />
+      <img width="420" src="https://raw.githubusercontent.com/D3R3j/D3R3j/refs/heads/output/stats.svg" alt="D3R3j’s GitHub stats" />
     </picture>
   </a>
 </p>
