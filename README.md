@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img width="192" height="192" src="https://raw.githubusercontent.com/backnotprop/orchestrator/742b30229957c8858f2b63733198f0c4f7a6327a/assets/providers/codex-icon-light.png" alt="OpenAI Codex" />
+  <img width="192" height="192" src="./assets/codex.svg" alt="OpenAI Codex" />
   <img width="192" height="192" src="https://media1.tenor.com/m/tod9txiUZNsAAAAC/homelander-the-boys.gif" alt="Homelander from The Boys" />
 </p>
 
