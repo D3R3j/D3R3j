@@ -1,8 +1,8 @@
 <h1 align="center">D3R3j</h1>
 
 <p align="center">
-  I build Android apps and Go APIs.<br />
-  I also build cross-platform tools with Rust, Tauri, and React, and make games in C#.
+  I build apps for everyday things: sending a file, tracking a meal, or checking the weather.<br />
+  I like software that works across devices and keeps you in control of your data.
 </p>
 
 <p align="center">
@@ -20,16 +20,16 @@
 <p align="center">
   <a href="https://github.com/D3R3j?tab=overview#contribution-activity">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D3R3j/D3R3j/output/stats-dark.svg" />
-      <img width="420" src="https://raw.githubusercontent.com/D3R3j/D3R3j/output/stats.svg" alt="D3R3j’s GitHub stats" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D3R3j/D3R3j/output/stats-dark.svg?v=2" />
+      <img width="420" src="https://raw.githubusercontent.com/D3R3j/D3R3j/output/stats.svg?v=2" alt="D3R3j’s GitHub stats" />
     </picture>
   </a>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D3R3j/D3R3j/output/snake-dark.svg?v=2" />
-    <img width="820" src="https://raw.githubusercontent.com/D3R3j/D3R3j/output/snake.svg?v=2" alt="Snake animation of D3R3j's GitHub contributions" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D3R3j/D3R3j/output/snake-dark.svg?v=3" />
+    <img width="820" src="https://raw.githubusercontent.com/D3R3j/D3R3j/output/snake.svg?v=3" alt="Snake animation of D3R3j's GitHub contributions" />
   </picture>
 </p>
 
