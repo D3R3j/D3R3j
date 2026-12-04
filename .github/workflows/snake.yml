@@ -3,7 +3,7 @@ name: Contribution snake
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 */12 * * *'
+    - cron: '17 */6 * * *'
   push:
     branches: [main]
     paths:
@@ -33,13 +33,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PROFILE_LOGIN: ${{ github.repository_owner }}
         run: |
-          gh api graphql -f query='query($login: String!) { user(login: $login) { login contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }' -f login="$PROFILE_LOGIN" > "$RUNNER_TEMP/profile-calendar.json"
+          gh api graphql -f query='query($login: String!) { user(login: $login) { login contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date weekday contributionCount } } } } } }' -f login="$PROFILE_LOGIN" > "$RUNNER_TEMP/profile-calendar.json"
           python3 - "$RUNNER_TEMP/profile-calendar.json" <<'PY'
           import json
           from pathlib import Path
+          import re
           import sys
+          import xml.etree.ElementTree as ET
           from xml.sax.saxutils import escape
-          
+
           document = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert not document.get("errors"), "GitHub GraphQL request failed"
           user = document["data"]["user"]
@@ -49,6 +51,38 @@ jobs:
               for week in calendar["weeks"] for day in week["contributionDays"]
           )
           assert days and len(days) == len(dict(days)), "Missing or duplicate days"
+          expected_cells = {
+              (16 * column + 2, 16 * int(day["weekday"]) + 2)
+              for column, week in enumerate(calendar["weeks"])
+              for day in week["contributionDays"] if day["contributionCount"] > 0
+          }
+          svg_ns = "{http://www.w3.org/2000/svg}"
+          for name in ("snake.svg", "snake-dark.svg"):
+              svg_path = Path("dist") / name
+              snake = svg_path.read_text(encoding="utf-8")
+              root = ET.fromstring(snake)
+              style = root.find(f"{svg_ns}style")
+              if style is None or not style.text:
+                  raise ValueError(f"{name}: missing animation styles")
+              cells = set()
+              for rect in root.findall(f"{svg_ns}rect"):
+                  classes = rect.get("class", "").split()
+                  if len(classes) != 2 or classes[0] != "c":
+                      continue
+                  key = classes[1]
+                  frame = re.search(r"@keyframes\s+" + re.escape(key) + r"\{([^{}]*)\{[^{}]*\}([^{}]*)\{([^{}]*)\}", style.text)
+                  if not frame or "100%" not in frame[2] or "fill:var(--ce)" not in frame[3]:
+                      raise ValueError(f"{name}: animation does not clear an active cell")
+                  cells.add((int(rect.attrib["x"]), int(rect.attrib["y"])))
+              if cells != expected_cells:
+                  raise ValueError(
+                      f"{name}: snake visits {len(cells)} date cells; "
+                      f"GitHub calendar has {len(expected_cells)} active days. Not publishing."
+                  )
+              # When the viewer disables motion, show the full calendar, not a frozen mid-game frame.
+              static = "@media(prefers-reduced-motion:reduce){.c,.u,.s{animation:none!important}.u,.s{display:none}}"
+              svg_path.write_text(snake.replace("</style>", static + "</style>", 1), encoding="utf-8")
+          print(f"Verified both snakes visit all {len(expected_cells)} active days.")
           total = int(calendar["totalContributions"])
           assert total >= 0 and sum(count for _, count in days) == total
           active = sum(count > 0 for _, count in days)
@@ -58,34 +92,41 @@ jobs:
               f"{total:,} contributions in the last year, {active:,} active days, "
               f"{recent:,} contributions in the last 30 days."
           )
-          
-          def render(background, heading, body, line):
+
+          def render(background, heading, body, icon):
+              icons = (
+                  "M8 1.5l1.9 4.1 4.6.6-3.3 3.2.8 4.5L8 11.7l-4 2.2.8-4.5L1.5 6.2l4.6-.6z",
+                  "M3 3h10v10H3z M3 6h10 M6 2v3 M10 2v3",
+                  "M2 8h3l2-4 2 8 2-4h3",
+              )
               rows = (
-                  ("Contributions (last year)", total),
-                  ("Active days", active),
-                  ("Contributions (last 30 days)", recent),
+                  ("Contributions (last year):", total),
+                  ("Active days:", active),
+                  ("Contributions (last 30 days):", recent),
               )
               lines = "".join(
-                  f'<text x="24" y="{y}">{label}</text>'
-                  f'<text x="396" y="{y}" text-anchor="end">{value:,}</text>'
-                  for y, (label, value) in zip((76, 105, 134), rows)
+                  f'<path d="{path}" transform="translate(25 {y - 12})" '
+                  f'fill="none" stroke="{icon}" stroke-width="1.25" '
+                  'stroke-linecap="round" stroke-linejoin="round"/>'
+                  f'<text x="50" y="{y}">{label}</text>'
+                  f'<text x="253" y="{y}">{value:,}</text>'
+                  for y, (label, value), path in zip((72, 99, 126), rows, icons)
               )
               return (
-                  '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="160" '
-                  'viewBox="0 0 420 160" role="img" aria-labelledby="title description">'
+                  '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="154" '
+                  'viewBox="0 0 420 154" role="img" aria-labelledby="title description">'
                   f'<title id="title">{title}</title><desc id="description">{summary}</desc>'
-                  f'<rect width="420" height="160" rx="6" fill="{background}"/>'
-                  f'<path d="M24 50h372" stroke="{line}"/>'
-                  f'<text x="24" y="34" fill="{heading}" font-family="system-ui,sans-serif" '
-                  f'font-size="19" font-weight="700">{title}</text>'
-                  f'<g fill="{body}" font-family="system-ui,sans-serif" font-size="15">{lines}</g>'
+                  f'<rect width="420" height="154" rx="4.5" fill="{background}"/>'
+                  f'<text x="25" y="35" fill="{heading}" font-family="Segoe UI, Ubuntu, sans-serif" '
+                  f'font-size="18" font-weight="600">{title}</text>'
+                  f'<g fill="{body}" font-family="Segoe UI, Ubuntu, sans-serif" font-weight="600" font-size="14">{lines}</g>'
                   '</svg>\n'
               )
-          
+
           out = Path("dist")
           out.mkdir(exist_ok=True)
-          (out / "stats.svg").write_text(render("#ffffff", "#0969da", "#1f2328", "#d0d7de"), encoding="utf-8")
-          (out / "stats-dark.svg").write_text(render("#1f2023", "#e7a46d", "#e5e7eb", "#42454a"), encoding="utf-8")
+          (out / "stats.svg").write_text(render("#fffefe", "#2f80ed", "#434d58", "#4c71f2"), encoding="utf-8")
+          (out / "stats-dark.svg").write_text(render("#1f2023", "#e03c8a", "#bcb28d", "#00aeff"), encoding="utf-8")
           PY
 
       - name: Publish to the output branch
