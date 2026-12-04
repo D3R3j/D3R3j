@@ -20,16 +20,16 @@
 <p align="center">
   <a href="https://github.com/D3R3j?tab=overview#contribution-activity">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=D3R3j&amp;theme=bear&amp;show_icons=true&amp;hide_border=true&amp;hide_rank=true&amp;cache_seconds=600" />
-      <img width="420" src="https://github-readme-stats-fast.vercel.app/api?username=D3R3j&amp;show_icons=true&amp;hide_border=true&amp;hide_rank=true&amp;cache_seconds=600" alt="D3R3j’s GitHub stats" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D3R3j/D3R3j/output/stats-dark.svg" />
+      <img width="420" src="https://raw.githubusercontent.com/D3R3j/D3R3j/output/stats.svg" alt="D3R3j’s GitHub stats" />
     </picture>
   </a>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D3R3j/D3R3j/output/snake-dark.svg" />
-    <img width="820" src="https://raw.githubusercontent.com/D3R3j/D3R3j/output/snake.svg" alt="Snake animation of D3R3j's GitHub contributions" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/D3R3j/D3R3j/output/snake-dark.svg?v=2" />
+    <img width="820" src="https://raw.githubusercontent.com/D3R3j/D3R3j/output/snake.svg?v=2" alt="Snake animation of D3R3j's GitHub contributions" />
   </picture>
 </p>
 
