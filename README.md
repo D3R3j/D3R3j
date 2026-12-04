@@ -2,7 +2,7 @@
 
 <p align="center">
   I build Android apps and Go APIs.<br />
-  I also make desktop tools and games in C#.
+  I also build cross-platform tools with Rust, Tauri, and React, and make games in C#.
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img height="38" src="https://skillicons.dev/icons?i=flutter,unity,git&amp;theme=dark" alt="Flutter, Unity, and Git" />
+  <img height="38" src="https://skillicons.dev/icons?i=flutter,unity,git,tauri,react&amp;theme=dark" alt="Flutter, Unity, Git, Tauri, and React" />
 </p>
 
 <p align="center">
@@ -35,9 +35,9 @@
 
 ## Projects
 
-### [Calorie Macro Tracker](https://github.com/D3R3j/calorie-macro-tracker)
+### [Домашний баланс / Calorie Macro Tracker](https://github.com/D3R3j/calorie-macro-tracker)
 
-An offline Android food diary for home cooking. Calculate calories and macros for a portion, save recipes, and log meals. Built with Android WebView and JavaScript.
+An offline Android food diary for home cooking. Calculate calories and macros per portion, save recipes, set nutrition goals, and back up your diary to JSON. Built with Android WebView and JavaScript.
 
 [Download APK](https://github.com/D3R3j/calorie-macro-tracker/releases/latest/download/calorie-macro-tracker.apk) · [Release notes](https://github.com/D3R3j/calorie-macro-tracker/releases/latest)
 
