@@ -28,6 +28,66 @@ jobs:
             dist/snake.svg
             dist/snake-dark.svg?palette=github-dark
 
+      - name: Generate light and dark statistics from the same GitHub calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: |
+          gh api graphql -f query='query($login: String!) { user(login: $login) { login contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }' -f login="$PROFILE_LOGIN" > "$RUNNER_TEMP/profile-calendar.json"
+          python3 - "$RUNNER_TEMP/profile-calendar.json" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          from xml.sax.saxutils import escape
+          
+          document = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert not document.get("errors"), "GitHub GraphQL request failed"
+          user = document["data"]["user"]
+          calendar = user["contributionsCollection"]["contributionCalendar"]
+          days = sorted(
+              (day["date"], int(day["contributionCount"]))
+              for week in calendar["weeks"] for day in week["contributionDays"]
+          )
+          assert days and len(days) == len(dict(days)), "Missing or duplicate days"
+          total = int(calendar["totalContributions"])
+          assert total >= 0 and sum(count for _, count in days) == total
+          active = sum(count > 0 for _, count in days)
+          recent = sum(count for _, count in days[-30:])
+          title = escape(user["login"]) + "'s GitHub Stats"
+          summary = (
+              f"{total:,} contributions in the last year, {active:,} active days, "
+              f"{recent:,} contributions in the last 30 days."
+          )
+          
+          def render(background, heading, body, line):
+              rows = (
+                  ("Contributions (last year)", total),
+                  ("Active days", active),
+                  ("Contributions (last 30 days)", recent),
+              )
+              lines = "".join(
+                  f'<text x="24" y="{y}">{label}</text>'
+                  f'<text x="396" y="{y}" text-anchor="end">{value:,}</text>'
+                  for y, (label, value) in zip((76, 105, 134), rows)
+              )
+              return (
+                  '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="160" '
+                  'viewBox="0 0 420 160" role="img" aria-labelledby="title description">'
+                  f'<title id="title">{title}</title><desc id="description">{summary}</desc>'
+                  f'<rect width="420" height="160" rx="6" fill="{background}"/>'
+                  f'<path d="M24 50h372" stroke="{line}"/>'
+                  f'<text x="24" y="34" fill="{heading}" font-family="system-ui,sans-serif" '
+                  f'font-size="19" font-weight="700">{title}</text>'
+                  f'<g fill="{body}" font-family="system-ui,sans-serif" font-size="15">{lines}</g>'
+                  '</svg>\n'
+              )
+          
+          out = Path("dist")
+          out.mkdir(exist_ok=True)
+          (out / "stats.svg").write_text(render("#ffffff", "#0969da", "#1f2328", "#d0d7de"), encoding="utf-8")
+          (out / "stats-dark.svg").write_text(render("#1f2023", "#e7a46d", "#e5e7eb", "#42454a"), encoding="utf-8")
+          PY
+
       - name: Publish to the output branch
         uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 # v5.0.0
         with:
