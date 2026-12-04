@@ -20,8 +20,8 @@
 <p align="center">
   <a href="https://github.com/D3R3j?tab=overview#contribution-activity">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=D3R3j&amp;theme=bear&amp;show_icons=true&amp;hide_border=true&amp;hide_rank=true" />
-      <img width="420" src="https://github-readme-stats-fast.vercel.app/api?username=D3R3j&amp;show_icons=true&amp;hide_border=true&amp;hide_rank=true" alt="D3R3j’s GitHub stats" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=D3R3j&amp;theme=bear&amp;show_icons=true&amp;hide_border=true&amp;hide_rank=true&amp;cache_seconds=600" />
+      <img width="420" src="https://github-readme-stats-fast.vercel.app/api?username=D3R3j&amp;show_icons=true&amp;hide_border=true&amp;hide_rank=true&amp;cache_seconds=600" alt="D3R3j’s GitHub stats" />
     </picture>
   </a>
 </p>
@@ -48,13 +48,5 @@ An offline Android food diary for home cooking. Calculate calories and macros pe
 ### [Weather App](https://github.com/D3R3j/weather-app)
 
 A Flutter app with current weather, five-day forecasts, and saved cities. Its Go backend fetches data from OpenWeather.
-
-### [Chiselki](https://github.com/D3R3j/MobileApp_Chiselki)
-
-An Android puzzle about matching numbers or finding pairs that add up to ten. Built with Kotlin and Jetpack Compose.
-
-### [SuperMegaIgra](https://github.com/D3R3j/SuperMegaIgra)
-
-A Unity game project with C# scripts, game assets, and project settings.
 
 [All repositories](https://github.com/D3R3j?tab=repositories)
